@@ -23,7 +23,7 @@ To address our research question, we formulate the following hypotheses:
 - H0,2: There is no difference in IMDb ratings between male-led and female-led movies after adjusting for relevant movie characteristics (θ_adj = 0).
 - H1,2: There is a difference in IMDb ratings between male-led and female-led movies after adjusting for relevant movie characteristics (θ_adj ≠ 0).
 
-Both hypothesis tests will be two-sided.
+Both hypothesis tests will be two-sided, as we aim to identify differences in either direction.
 
 ### 3. Data Source & Inclusion Criteria
 We use the official IMDb Non-Commercial Datasets (https://datasets.imdbws.com), merging the following tables via unique movie (tconst) and person (nconst) identifiers :
@@ -35,7 +35,7 @@ We use the official IMDb Non-Commercial Datasets (https://datasets.imdbws.com), 
 The unit of observation is an individual movie, and the target variable is its IMDb weighted average rating.
 
 Filtering & Lead Definition
-- Movies released between 1990 and 2025 (inclusive), with titleType == "movie" and isAdult == 0.
+- Movies released between 1990 and 2025 (inclusive), with titleType == "movie" (e.g. no series) and isAdult == 0 (no "adult" movies).
 - Exclude animated movies and documentaries, as well as movies below a minimum vote threshold. The threshold is fixed before comparing ratings between groups. If feasible, results are repeated with alternative thresholds as a sensitivity analysis.
 - Lead definition: First-listed actor/actress according to the ordering variable in title.principals. The IMDb category (actor/actress) is used to classify the lead for this analysis, as principals may also contain other professions.
 - Exclude movies for which a lead cannot be classified or for which ratings or included movie characteristics are missing.
